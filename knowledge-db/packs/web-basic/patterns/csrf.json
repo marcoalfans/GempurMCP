@@ -1,0 +1,24 @@
+{
+  "pattern_id": "CSRF-001",
+  "name": "Cross-Site Request Forgery (CSRF)",
+  "category": "session-management",
+  "description": "CSRF is an attack that forces an end user to execute unwanted actions on a web application in which they are currently authenticated. With a little help of social engineering, an attacker may trick the users into executing actions of the attacker's choosing.",
+  "required_conditions": {
+    "has_state_changing_operations": true,
+    "uses_session_cookies": true,
+    "methods": ["POST", "PUT", "DELETE", "PATCH"]
+  },
+  "preconditions": {
+    "technologies": [],
+    "authentication_required": true,
+    "network_position": "any"
+  },
+  "complexity": "medium",
+  "impact": "medium",
+  "references": {
+    "owasp": "https://owasp.org/www-community/attacks/csrf",
+    "cwe": "CWE-352",
+    "mitre": "CAPEC-62"
+  },
+  "mitre_id": "CAPEC-62"
+}

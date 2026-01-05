@@ -1,0 +1,24 @@
+{
+  "pattern_id": "XSS-001",
+  "name": "Reflected Cross-Site Scripting (XSS)",
+  "category": "injection",
+  "description": "Reflected XSS occurs when user input is immediately returned by a web application in an error message, search result, or any other response that includes some or all of the input sent to the server as part of the request without proper sanitization or encoding.",
+  "required_conditions": {
+    "has_user_input": true,
+    "reflects_input_in_response": true,
+    "input_types": ["query_params", "form_data", "headers"]
+  },
+  "preconditions": {
+    "technologies": [],
+    "authentication_required": false,
+    "network_position": "any"
+  },
+  "complexity": "low",
+  "impact": "medium",
+  "references": {
+    "owasp": "https://owasp.org/www-community/attacks/xss/",
+    "cwe": "CWE-79",
+    "mitre": "CAPEC-18"
+  },
+  "mitre_id": "CAPEC-18"
+}

@@ -1,0 +1,24 @@
+{
+  "pattern_id": "SQLI-001",
+  "name": "SQL Injection",
+  "category": "injection",
+  "description": "SQL injection is a code injection technique that exploits a security vulnerability in an application's database layer. Attackers can inject malicious SQL statements into entry fields for execution, potentially allowing them to view, modify, or delete data in the database.",
+  "required_conditions": {
+    "has_database_interaction": true,
+    "uses_dynamic_queries": true,
+    "input_types": ["query_params", "form_data", "cookies", "headers"]
+  },
+  "preconditions": {
+    "technologies": ["sql", "mysql", "postgresql", "mssql", "oracle"],
+    "authentication_required": false,
+    "network_position": "any"
+  },
+  "complexity": "medium",
+  "impact": "critical",
+  "references": {
+    "owasp": "https://owasp.org/www-community/attacks/SQL_Injection",
+    "cwe": "CWE-89",
+    "mitre": "CAPEC-66"
+  },
+  "mitre_id": "CAPEC-66"
+}

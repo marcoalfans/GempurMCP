@@ -1,0 +1,24 @@
+{
+  "pattern_id": "IDOR-001",
+  "name": "Insecure Direct Object Reference (IDOR)",
+  "category": "authorization",
+  "description": "IDOR occurs when an application provides direct access to objects based on user-supplied input. As a result of this vulnerability, attackers can bypass authorization and access resources directly by modifying the value of a parameter used to directly point to an object.",
+  "required_conditions": {
+    "has_object_references": true,
+    "reference_in_url_or_param": true,
+    "predictable_object_ids": true
+  },
+  "preconditions": {
+    "technologies": [],
+    "authentication_required": false,
+    "network_position": "any"
+  },
+  "complexity": "low",
+  "impact": "high",
+  "references": {
+    "owasp": "https://owasp.org/www-community/attacks/Insecure_Direct_Object_Reference",
+    "cwe": "CWE-639",
+    "mitre": "CAPEC-87"
+  },
+  "mitre_id": "CAPEC-87"
+}

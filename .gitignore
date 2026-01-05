@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Target Database (Sensitive - Scanner Results)
+target-db/*.db
+target-db/*.db-journal
+target-db/*.db-shm
+target-db/*.db-wal
+
+# Vector Store Index (Regenerated from knowledge.db)
+knowledge-db/*.index
+
+# Temporary DB files
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+test_*.py
+*_test.py
+check_*.py
+
+# Temporary files
+*.tmp
+*.bak
+*.orig

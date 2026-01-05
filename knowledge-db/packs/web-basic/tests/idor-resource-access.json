@@ -1,0 +1,31 @@
+{
+  "test_id": "IDOR-T001",
+  "name": "IDOR in Resource Access",
+  "pattern_id": "IDOR-001",
+  "description": "Test for insecure direct object references by manipulating object identifiers in URLs or parameters to access unauthorized resources.",
+  "objective": "Verify if authorization checks are properly implemented when accessing resources via direct object references (IDs, filenames, etc.).",
+  "applies_when": {
+    "has_resource_identifiers": true,
+    "identifiers_in_url_or_params": true,
+    "authentication_present": true
+  },
+  "prerequisites": {
+    "tools": ["burp"],
+    "access_level": "authenticated",
+    "required_knowledge": ["http", "authorization", "api"]
+  },
+  "method": "manual",
+  "tool_required": null,
+  "success_indicators": [
+    "Access to other users' resources successful",
+    "Sensitive data disclosed from unauthorized resource",
+    "No 403/401 error when accessing modified IDs",
+    "Predictable ID enumeration possible"
+  ],
+  "false_positive_patterns": [
+    "Public resources accessible by design",
+    "Cached responses from previous authorized access",
+    "Honeypot/decoy resources",
+    "Resources with no sensitive data"
+  ]
+}

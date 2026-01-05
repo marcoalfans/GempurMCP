@@ -1,0 +1,32 @@
+{
+  "test_id": "AUTHZ-T001",
+  "name": "Vertical Privilege Escalation",
+  "pattern_id": "AUTHZ-001",
+  "description": "Test if lower-privileged users can access administrative or high-privilege functionality by directly accessing admin endpoints or manipulating role parameters.",
+  "objective": "Identify if proper authorization checks are enforced on privileged endpoints and functions, preventing lower-privileged users from accessing admin features.",
+  "applies_when": {
+    "has_role_based_access": true,
+    "admin_endpoints_identified": true,
+    "authentication_present": true
+  },
+  "prerequisites": {
+    "tools": ["burp"],
+    "access_level": "authenticated_low_privilege",
+    "required_knowledge": ["http", "authorization", "rbac"]
+  },
+  "method": "manual",
+  "tool_required": null,
+  "success_indicators": [
+    "Admin functionality accessible with low-privilege account",
+    "Role parameter manipulation successful",
+    "Unauthorized administrative actions performed",
+    "Access to user management features",
+    "System configuration changes possible"
+  ],
+  "false_positive_patterns": [
+    "Admin UI accessible but operations blocked",
+    "Fake/honeypot admin pages",
+    "Read-only admin views (legitimate by design)",
+    "Demo/sandbox mode with elevated privileges"
+  ]
+}

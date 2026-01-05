@@ -1,0 +1,33 @@
+{
+  "test_id": "CSRF-T001",
+  "name": "CSRF on State-Changing Operations",
+  "pattern_id": "CSRF-001",
+  "description": "Test if state-changing operations (POST/PUT/DELETE) are protected against cross-site request forgery by attempting to execute them without valid CSRF tokens.",
+  "objective": "Verify that all state-changing operations implement proper CSRF protection mechanisms (tokens, same-site cookies, or custom headers).",
+  "applies_when": {
+    "has_state_changing_endpoints": true,
+    "uses_session_cookies": true,
+    "authentication_present": true,
+    "methods": ["POST", "PUT", "DELETE", "PATCH"]
+  },
+  "prerequisites": {
+    "tools": ["burp", "browser"],
+    "access_level": "authenticated",
+    "required_knowledge": ["http", "csrf", "html"]
+  },
+  "method": "manual",
+  "tool_required": null,
+  "success_indicators": [
+    "Request succeeds without CSRF token",
+    "Old/invalid CSRF token accepted",
+    "CSRF token not tied to user session",
+    "State change executed from external origin",
+    "Auto-submit form successfully executes action"
+  ],
+  "false_positive_patterns": [
+    "GET request causing state change (separate issue)",
+    "CSRF protection via SameSite cookies only (may be sufficient)",
+    "Request from same domain (not CSRF)",
+    "Failed due to other validation (not CSRF protection)"
+  ]
+}

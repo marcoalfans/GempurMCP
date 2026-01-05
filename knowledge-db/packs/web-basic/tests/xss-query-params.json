@@ -1,0 +1,31 @@
+{
+  "test_id": "XSS-T001",
+  "name": "Reflected XSS in Query Parameters",
+  "pattern_id": "XSS-001",
+  "description": "Test for reflected XSS vulnerabilities in URL query parameters by injecting JavaScript payloads and observing if they execute in the response.",
+  "objective": "Identify if user input from query parameters is reflected in the response without proper encoding or sanitization, allowing execution of arbitrary JavaScript.",
+  "applies_when": {
+    "has_query_params": true,
+    "endpoint_returns_html": true,
+    "parameter_reflected_in_response": true
+  },
+  "prerequisites": {
+    "tools": ["burp", "browser"],
+    "access_level": "unauthenticated",
+    "required_knowledge": ["html", "javascript", "http"]
+  },
+  "method": "manual",
+  "tool_required": null,
+  "success_indicators": [
+    "JavaScript alert/prompt/confirm executed",
+    "Console log showing injected script execution",
+    "DOM manipulation by injected payload",
+    "Cookie/localStorage access by payload"
+  ],
+  "false_positive_patterns": [
+    "Script appears in HTML but is encoded/escaped",
+    "Script in HTML comments only",
+    "Script blocked by Content-Security-Policy",
+    "Script in non-executable context"
+  ]
+}

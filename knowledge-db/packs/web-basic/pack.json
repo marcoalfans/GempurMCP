@@ -1,0 +1,11 @@
+{
+  "name": "web-basic",
+  "version": "1.0.0",
+  "description": "Basic web application security testing knowledge pack",
+  "author": "Gempur-MCP",
+  "category": "web-security",
+  "tags": ["web", "basic", "owasp-top-10"],
+  "dependencies": [],
+  "created_at": "2026-01-05",
+  "updated_at": "2026-01-05"
+}

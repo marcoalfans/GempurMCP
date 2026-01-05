@@ -1,0 +1,32 @@
+{
+  "test_id": "SQLI-T001",
+  "name": "SQL Injection in Query Parameters",
+  "pattern_id": "SQLI-001",
+  "description": "Test for SQL injection vulnerabilities by injecting SQL metacharacters and observing database errors or behavior changes.",
+  "objective": "Determine if user input is incorporated into SQL queries without proper parameterization or sanitization, allowing manipulation of database queries.",
+  "applies_when": {
+    "has_query_params": true,
+    "likely_database_interaction": true,
+    "error_messages_enabled": true
+  },
+  "prerequisites": {
+    "tools": ["burp", "sqlmap"],
+    "access_level": "unauthenticated",
+    "required_knowledge": ["sql", "database", "http"]
+  },
+  "method": "hybrid",
+  "tool_required": "sqlmap",
+  "success_indicators": [
+    "SQL error messages in response",
+    "Different response behavior with true/false conditions",
+    "Time-based delays responding to SLEEP/WAITFOR commands",
+    "Data extraction successful",
+    "Boolean-based blind injection confirmed"
+  ],
+  "false_positive_patterns": [
+    "Generic error messages (not SQL-specific)",
+    "WAF blocking detected",
+    "Input validation errors (not SQL errors)",
+    "Timeout due to network issues (not SLEEP)"
+  ]
+}
