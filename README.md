@@ -256,11 +256,23 @@ Knowledge database includes:
 - **5 Test Cases** with prerequisites & validation steps
 - **Vector embeddings** for semantic search (FAISS)
 
-Example test:
-```bash
-cd mcp
-python -m gempur_mcp.cli query-knowledge "SQL injection in login forms"
+### Example Workflow
+
+```python
+# 1. Import Burp Suite scan (auto-fetch mode)
+import_burp_data(target="example.com")
+
+# 2. Analyze attack surface
+analyze_attack_surface(target_id="example.com")
+
+# 3. Get test recommendations
+identify_test_candidates(target_id="example.com", max_candidates=10)
+
+# 4. Generate prioritized test plan
+generate_test_plan(target_id="example.com", max_tests=5)
 ```
+
+See [Burp MCP Integration](docs/BURP_MCP_INTEGRATION.md) for detailed usage.
 
 ---
 
