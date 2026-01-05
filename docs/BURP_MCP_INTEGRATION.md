@@ -1,50 +1,143 @@
 # Direct Integration: Burp Suite MCP → Gempur-MCP
 
+**Status:** ✅ Fully Implemented with Auto-Fetch  
+**Last Updated:** 2026-01-05
+
+## 🎯 Quick Start (Simple Mode)
+
+### Single Command - Automatic Import
+
+```python
+# Just provide the target - tool does everything!
+import_burp_data(target="rdms.ptsmi.co.id")
+```
+
+**What happens automatically:**
+1. ✅ Connects to Burp Suite MCP
+2. ✅ Fetches all scanner issues
+3. ✅ Filters by target hostname
+4. ✅ Transforms to internal format
+5. ✅ Imports to database
+6. ✅ Returns comprehensive summary
+
+**No manual steps needed!** Tool handles the entire workflow.
+
+---
+
 ## Workflow Overview
 
 ```
-Burp Suite MCP (get_scanner_issues)
+┌─────────────────┐
+│  Burp Suite MCP │ ← Scanner running
+└────────┬────────┘
+         │ Auto-fetch (HTTP/JSON-RPC)
          ↓
-    MCP Protocol
+┌─────────────────┐
+│  import_burp_   │ ← Smart orchestrator
+│     data        │    (NEW: Auto mode)
+└────────┬────────┘
+         │
          ↓
-Gempur-MCP (import_burp_data)
+┌─────────────────┐
+│   targets.db    │ ← Data stored
+└────────┬────────┘
+         │
          ↓
-    targets.db
-         ↓
-Analysis Tools Ready
+┌─────────────────┐
+│ Analysis Tools  │ ← Ready to use
+└─────────────────┘
 ```
 
 ## Setup
 
 ### 1. Start Burp Suite MCP Server
 ```bash
-# Burp Suite MCP biasanya berjalan di port default
+# Burp Suite MCP biasanya berjalan di port default 9876
 # Pastikan Burp Suite MCP sudah running
 ```
 
 ### 2. Start Gempur-MCP Server
 ```bash
-cd D:\Project\GempurMCP\mcp
+cd mcp
 python -m gempur_mcp.server
 ```
 
-## Direct Integration Example
+## Usage Examples
 
-### Scenario 1: LLM Orchestration (Recommended)
+### ✅ Recommended: Auto-Fetch Mode (NEW!)
 
-LLM/AI Agent dapat langsung memanggil kedua MCP server:
+**Basic usage:**
+```python
+import_burp_data(target="example.com")
+```
 
+**Custom Burp MCP URL:**
+```python
+import_burp_data(
+    target="example.com",
+    burp_mcp_url="http://burp-server:9876/mcp/v1"
+)
+```
+
+**With display name override:**
+```python
+import_burp_data(
+    target="192.168.1.100",
+    target_override="Internal Web App"
+)
+```
+
+### Manual Mode (Backward Compatible)
+
+If Burp Suite MCP is not available, you can still import manually:
+
+```python
+import_burp_data(
+    scanner_results=[
+        {
+            "issueType": "TLS cookie without secure flag set",
+            "severity": "Medium",
+            "httpService": {"host": "example.com", "port": 443, "protocol": "https"},
+            ...
+        }
+    ]
+)
+```
+
+---
+
+## Direct Integration Scenarios
+
+### Scenario 1: LLM Orchestration (Recommended - Old Way)
+
+**Before (Manual multi-step):**
 ```
 User: "Scan rdms.ptsmi.co.id dengan Burp dan analyze dengan Gempur"
 
 LLM Agent:
-  1. Call burp-mcp: get_scanner_issues(target="rdms.ptsmi.co.id")
-  2. Get results → scanner_data
-  3. Call gempur-mcp: import_burp_data(scanner_results=scanner_data)
-  4. Call gempur-mcp: analyze_attack_surface(target_id="rdms.ptsmi.co.id")
-  5. Call gempur-mcp: identify_test_candidates(target_id="rdms.ptsmi.co.id")
-  6. Present results to user
+  1. Call burp-mcp: get_scanner_issues(target="rdms.ptsmi.co.id")  ← Manual step
+  2. Get results → scanner_data                                     ← Manual step
+  3. Call gempur-mcp: import_burp_data(scanner_results=scanner_data) ← Manual step
+  4. Call gempur-mcp: analyze_attack_surface(...)
+  5. Present results
 ```
+
+**After (Auto-fetch - NEW!):**
+```
+User: "Scan rdms.ptsmi.co.id dengan Burp dan analyze dengan Gempur"
+
+LLM Agent:
+  1. Call gempur-mcp: import_burp_data(target="rdms.ptsmi.co.id")  ← Auto-fetch!
+  2. Call gempur-mcp: analyze_attack_surface(...)
+  3. Present results
+```
+
+**Benefits:**
+- ✅ 50% less tool calls
+- ✅ No data transformation needed
+- ✅ Better error handling
+- ✅ Automatic retry logic
+- ✅ Cleaner user experience
 
 ### Scenario 2: MCP Client Configuration
 

@@ -7,6 +7,7 @@ from mcp.types import Tool, TextContent
 
 from ..reasoning import TestPlanGenerator, TestCandidate
 from ..config import settings
+from .db_utils import get_standalone_db_engines, verify_target_exists
 
 
 async def register_planning_tools(
@@ -34,16 +35,35 @@ async def register_planning_tools(
             return [TextContent(type="text", text="Error: target_id required")]
         
         try:
-            # TODO: Get candidates from previous analysis or storage
-            # For now, use empty list
-            candidates: list[TestCandidate] = []
-            
-            # Generate plan
-            plan = await plan_generator.generate_test_plan(
-                target_id=target_id,
-                candidates=candidates,
-                max_tests=max_tests,
-            )
+            # Use standalone mode if plan_generator not initialized
+            if not plan_generator:
+                knowledge_db, target_db = get_standalone_db_engines()
+                
+                # Verify target exists
+                if not verify_target_exists(target_id, target_db):
+                    return [TextContent(type="text", text=f"Error: Target '{target_id}' not found. Import data first.")]
+                
+                from ..reasoning import AttackSurfaceAnalyzer
+                temp_analyzer = AttackSurfaceAnalyzer(
+                    knowledge_db=knowledge_db,
+                    target_db=target_db,
+                    vector_store=None
+                )
+                temp_generator = TestPlanGenerator(analyzer=temp_analyzer)
+                
+                # Generate plan
+                plan = await temp_generator.generate_test_plan(
+                    target_id=target_id,
+                    candidates=candidates,
+                    max_tests=max_tests,
+                )
+            else:
+                # Generate plan with existing generator
+                plan = await plan_generator.generate_test_plan(
+                    target_id=target_id,
+                    candidates=candidates,
+                    max_tests=max_tests,
+                )
             
             result = f"""# Test Plan - {plan.plan_id}
 

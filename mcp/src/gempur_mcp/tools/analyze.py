@@ -7,6 +7,7 @@ from mcp.types import Tool, TextContent
 
 from ..reasoning import AttackSurfaceAnalyzer, TestCandidate
 from ..config import settings
+from .db_utils import get_standalone_db_engines, verify_target_exists
 
 
 async def register_analysis_tools(server: Server, analyzer: AttackSurfaceAnalyzer) -> None:
@@ -28,7 +29,41 @@ async def register_analysis_tools(server: Server, analyzer: AttackSurfaceAnalyze
             return [TextContent(type="text", text="Error: target_id required")]
         
         try:
-            attack_surface = await analyzer.analyze_target(target_id)
+            # Use standalone mode if analyzer not initialized
+            if not analyzer:
+                knowledge_db, target_db = get_standalone_db_engines()
+                
+                # Verify target exists
+                if not verify_target_exists(target_id, target_db):
+                    return [TextContent(type="text", text=f"""# ⚠️ Target Not Found
+
+**Target ID:** {target_id}
+
+**Error:** Target does not exist in database.
+
+## Troubleshooting:
+1. Import target data first using `import_burp_data()`
+2. List available targets using `list_targets()`
+3. Verify target_id spelling
+
+## Available Commands:
+```python
+# Import from Burp Suite
+import_burp_data(scanner_results=[...], target_override="{target_id}")
+
+# List targets
+list_targets()
+```
+""")]
+                
+                temp_analyzer = AttackSurfaceAnalyzer(
+                    knowledge_db=knowledge_db,
+                    target_db=target_db,
+                    vector_store=None
+                )
+                attack_surface = await temp_analyzer.analyze_target(target_id)
+            else:
+                attack_surface = await analyzer.analyze_target(target_id)
             
             result = f"""# Attack Surface Analysis - {attack_surface.target_id}
 
@@ -76,7 +111,21 @@ async def register_analysis_tools(server: Server, analyzer: AttackSurfaceAnalyze
         
         try:
             # Analyze attack surface first
-            attack_surface = await analyzer.analyze_target(target_id)
+            if not analyzer:
+                knowledge_db, target_db = get_standalone_db_engines()
+                
+                # Verify target exists
+                if not verify_target_exists(target_id, target_db):
+                    return [TextContent(type="text", text=f"Error: Target '{target_id}' not found in database. Import data first.")]
+                
+                temp_analyzer = AttackSurfaceAnalyzer(
+                    knowledge_db=knowledge_db,
+                    target_db=target_db,
+                    vector_store=None
+                )
+                attack_surface = await temp_analyzer.analyze_target(target_id)
+            else:
+                attack_surface = await analyzer.analyze_target(target_id)
             
             # Identify candidates
             candidates = await analyzer.identify_test_candidates(attack_surface)

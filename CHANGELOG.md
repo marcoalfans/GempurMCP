@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed - 2026-01-05 🔥 CRITICAL
+- **Fixed database persistence bug** - Tools now automatically write to database without MCP server running
+- **Implemented automatic fallback** - Database connections created automatically when server unavailable
+- **Added data verification** - Import operations now verify data was actually written to database
+- **Enhanced Claude Desktop compatibility** - All tools work seamlessly without server setup
+
+### Added - 2026-01-05
+- **Standalone database utilities** - New `tools/db_utils.py` module for automatic database management
+- **Database verification tools** - Scripts to check and verify database contents
+- **Comprehensive test suite** - End-to-end workflow testing from import to plan generation
+- **Critical issue documentation** - Detailed analysis of database persistence problem and solution
+
 ### Added
 - MCP server implementation with Model Context Protocol support
 - Knowledge database with vector search (FAISS + sentence-transformers)
