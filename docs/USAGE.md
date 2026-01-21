@@ -23,7 +23,7 @@ Server will start and listen for MCP connections via stdio.
 Configure your AI assistant (Claude Desktop, etc.) with Gempur-MCP:
 
 **User request:**
-> "Scan rdms.ptsmi.co.id dan analyze attack surface-nya"
+> "Scan example.com dan analyze attack surface-nya"
 
 **AI automatically executes:**
 1. Get scanner data from Burp MCP
@@ -64,7 +64,7 @@ async def analyze_target(target_id: str):
             )
             print(result.content[0].text)
 
-asyncio.run(analyze_target("rdms.ptsmi.co.id"))
+asyncio.run(analyze_target("example.com"))
 ```
 
 ### 3. Direct Tool Testing
@@ -76,7 +76,7 @@ Use the real integration script:
 python examples/real_burp_gempur.py --test-gempur
 
 # Full workflow (requires Burp MCP)
-python examples/real_burp_gempur.py --target rdms.ptsmi.co.id
+python examples/real_burp_gempur.py --target example.com
 ```
 
 ## Knowledge Database Setup
@@ -147,7 +147,7 @@ Query: 'SQL injection in web applications'
 - **`delete_target`** - Delete a target
   ```json
   {
-    "target_id": "rdms.ptsmi.co.id",
+    "target_id": "example.com",
     "confirmation": "yes"
   }
   ```
@@ -156,14 +156,14 @@ Query: 'SQL injection in web applications'
 - **`analyze_attack_surface`** - Analyze target attack surface
   ```json
   {
-    "target_id": "rdms.ptsmi.co.id"
+    "target_id": "example.com"
   }
   ```
 
 - **`identify_test_candidates`** - Get test recommendations
   ```json
   {
-    "target_id": "rdms.ptsmi.co.id",
+    "target_id": "example.com",
     "max_candidates": 10
   }
   ```
@@ -172,7 +172,7 @@ Query: 'SQL injection in web applications'
   ```json
   {
     "test_id": "XSS-001",
-    "target_id": "rdms.ptsmi.co.id",
+    "target_id": "example.com",
     "applicable_to": "https://example.com/search"
   }
   ```
@@ -181,7 +181,7 @@ Query: 'SQL injection in web applications'
 - **`generate_test_plan`** - Generate structured test plan
   ```json
   {
-    "target_id": "rdms.ptsmi.co.id",
+    "target_id": "example.com",
     "include_rationale": true
   }
   ```
@@ -190,7 +190,7 @@ Query: 'SQL injection in web applications'
   ```json
   {
     "test_id": "SQLI-001",
-    "target_id": "rdms.ptsmi.co.id"
+    "target_id": "example.com"
   }
   ```
 
@@ -198,7 +198,7 @@ Query: 'SQL injection in web applications'
   ```json
   {
     "test_id": "DOS-001",
-    "target_id": "rdms.ptsmi.co.id"
+    "target_id": "example.com"
   }
   ```
 
@@ -215,7 +215,7 @@ Query: 'SQL injection in web applications'
 - **`get_target_state`** - Get target information
   ```json
   {
-    "target_id": "rdms.ptsmi.co.id",
+    "target_id": "example.com",
     "include_endpoints": true,
     "include_hosts": true,
     "include_tests": false
